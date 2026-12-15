@@ -1,153 +1,125 @@
 import React, { useState } from "react";
-import name from "../../assets/name.png";
-import { IoClose, IoOpen, IoSearchOutline } from "react-icons/io5";
-import icon from "../../assets/icon.jpg";
-import bell from "../../assets/bell.png";
-import drop from "../../assets/drop.png";
+import { IoClose } from "react-icons/io5";
 import { IoMdMenu } from "react-icons/io";
-import { useNavigate } from "react-router-dom";
+import { FaChevronDown, FaSignOutAlt, FaUserCircle } from "react-icons/fa";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import BrandLogo from "../Brand/BrandLogo";
+
+const NAV_ITEMS = [
+  { label: "Home", path: "/home" },
+  { label: "Blockbuster", path: "/bk" },
+  { label: "Exclusive Picks", path: "/onlyflix" },
+];
 
 const Navbar = () => {
   const [isprofiledrop, setisprofiledrop] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isMoviedrop, setisMoviedrop] = useState(false);
-  const [isMobileMovieDrop, setIsMobileMovieDrop] = useState(false);
   const navigate = useNavigate();
+  const { pathname } = useLocation();
 
   const toggledrop = () => {
-    setisprofiledrop(!isprofiledrop);
+    setisprofiledrop((prev) => !prev);
   };
 
   const togglemenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
-
-  const toggleMobileMovieDrop = () => {
-    setIsMobileMovieDrop(!isMobileMovieDrop);
+    setIsMenuOpen((prev) => !prev);
   };
 
   const handlelogout = () => {
     localStorage.removeItem("isLoggedIn");
+    localStorage.removeItem("token");
     navigate("/");
   };
 
   return (
-    <div className="bg-transparent text-white font-stylish">
-      <div className="md:flex md:justify-between md:items-center flex justify-between items-center me-3">
-        <div className="px-2 md:flex md:justify-start md:items-center md:gap-6 md:ml-10">
-          <img src={name} alt="" className="w-[20vw] md:w-24" />
-          <div className="hidden md:flex md:gap-6 md:items-center">
-            <a href="#">Home</a>
-            <a href="#">TV Shows</a>
-            <div
-              className="hidden md:flex md:gap-1 md:items-center"
-              onMouseEnter={() => setisMoviedrop(true)}
-              onMouseLeave={() => setisMoviedrop(false)}
-            >
-              <a href="#">Movies</a>
-              <img src={drop} alt="" className="w-3" />
-              {isMoviedrop && (
-                <div className="text-white flex flex-col absolute top-14 left-[28vw] bg-black rounded-md">
-                  <a
-                    href="/bk"
-                    className="hover:bg-blue px-4  text-sm py-2 rounded-md"
-                  >
-                    Blockbuster
-                  </a>
-                  <a
-                    href="/onlyflix"
-                    className="hover:bg-blue text-sm px-4 py-2 rounded-md"
-                  >
-                    Only on Netflix
-                  </a>
-                </div>
-              )}
-            </div>
-            <a href="#">New & Popular</a>
-            <a href="#">My List</a>
-            <a href="#">Browse by Languages</a>
+    <nav className="sticky top-0 z-40 w-full bg-slate-950/65 backdrop-blur-xl border-b border-white/10 text-white font-stylish">
+      <div className="max-w-7xl mx-auto px-4 md:px-8 h-16 flex justify-between items-center">
+        <div className="flex items-center gap-8">
+          <Link to="/home" className="shrink-0">
+            <BrandLogo />
+          </Link>
+          <div className="hidden md:flex items-center gap-2">
+            {NAV_ITEMS.map((item) => {
+              const isActive = pathname === item.path;
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-300 ${
+                    isActive
+                      ? "bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-semibold shadow-md shadow-amber-500/25"
+                      : "text-slate-300 hover:text-white hover:bg-white/10"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </div>
         </div>
 
-        <div className="md:flex  md:justify-center md:items-center md:gap-5 md:mr-10 flex gap-3 justify-end items-center">
-          <IoSearchOutline />
-          <p>Children</p>
-          <img src={bell} alt="" className="w-5 md:w-6" />
+        <div className="flex items-center gap-3">
           <div
-            className="flex justify-center items-center gap-1 relative"
+            className="relative flex items-center gap-2 px-2.5 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 cursor-pointer transition-all"
+            onClick={toggledrop}
             onMouseEnter={() => setisprofiledrop(true)}
             onMouseLeave={() => setisprofiledrop(false)}
           >
-            <img
-              src={icon}
-              alt=""
-              className="w-7 md:w-8 rounded-md md:rounded-md"
+            <FaUserCircle className="text-xl text-amber-400" />
+            <FaChevronDown
+              className={`text-[10px] text-slate-300 transition-transform duration-200 ${
+                isprofiledrop ? "rotate-180" : ""
+              }`}
             />
-            <img src={drop} alt="" className="w-3 md:w-4" />
             {isprofiledrop && (
-              <div className="md:flex md:flex-col md:absolute md:shadow-lg md:bg-black md:text-white md:rounded-md md:top-8 md:left-2 md:z-10 flex flex-col absolute shadow-lg rounded-md bg-black text-white top-8 ">
-                <a
-                  href=""
-                  className="block hover:bg-blue text-sm px-2 py-1 rounded-md"
-                >
-                  Profile
-                </a>
-                <a
-                  href=""
-                  className="block hover:bg-blue text-sm px-2 py-1 rounded-md"
-                >
-                  Settings
-                </a>
-                <a
-                  href=""
-                  className="block hover:bg-blue text-sm px-2 py-1 rounded-md"
-                  onClick={handlelogout}
-                >
-                  Logout
-                </a>
+              <div className="absolute top-full right-0 pt-2 z-20 min-w-[8.5rem]">
+                <div className="rounded-xl bg-slate-900/95 backdrop-blur-xl border border-white/10 shadow-2xl p-1.5">
+                  <button
+                    type="button"
+                    className="flex items-center gap-2 hover:bg-amber-400 hover:text-slate-950 text-sm px-3 py-2 rounded-lg text-left w-full font-medium transition-colors"
+                    onClick={handlelogout}
+                  >
+                    <FaSignOutAlt className="text-xs" />
+                    <span>Logout</span>
+                  </button>
+                </div>
               </div>
             )}
           </div>
-          <div className="text-xl md:hidden">
-            <IoMdMenu onClick={togglemenu}>
-              {isMenuOpen ? <IoClose /> : <IoOpen />}
-            </IoMdMenu>
-          </div>
-        </div>
-      </div>
-      {isMenuOpen && (
-        <div className="md:hidden flex flex-col gap-3 p-4 bg-black text-white justify-center ">
-          <a href="#" className="hover:text-gray-400">
-            Home
-          </a>
-          <a href="#" className="hover:text-gray-400">
-            TV Shows
-          </a>
 
-          <div>
-      <div onClick={toggleMobileMovieDrop} className="flex items-center justify-start  hover:text-gray-400 cursor-pointer">
-        <span>Movies</span>
-        <img src={drop} alt="" className="w-3 ml-2" />
+          <button
+            type="button"
+            aria-label="Toggle menu"
+            onClick={togglemenu}
+            className="text-2xl md:hidden p-1.5 rounded-lg bg-white/5 border border-white/10"
+          >
+            {isMenuOpen ? <IoClose /> : <IoMdMenu />}
+          </button>
+        </div>
       </div>
-      {isMobileMovieDrop && (
-        <div className="flex flex-col gap-2 ml-4 mt-2">
-          <a href="/bk" className="hover:bg-blue rounded-md py-2 px-2 text-sm">Blockbuster</a>
-          <a href="/onlyflix" className="hover:bg-blue rounded-md py-2 px-2  text-sm">Only on Netflix</a>
+
+      {isMenuOpen && (
+        <div className="md:hidden flex flex-col gap-2 px-4 pb-4 pt-2 bg-slate-950/95 border-t border-white/10 animate-fade-up">
+          {NAV_ITEMS.map((item) => {
+            const isActive = pathname === item.path;
+            return (
+              <Link
+                key={item.path}
+                to={item.path}
+                onClick={() => setIsMenuOpen(false)}
+                className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-all ${
+                  isActive
+                    ? "bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-semibold"
+                    : "text-slate-300 hover:bg-white/10 hover:text-white"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </div>
       )}
-    </div>
-          <a href="#" className="hover:text-gray-400">
-            New & Popular
-          </a>
-          <a href="#" className="hover:text-gray-400">
-            My List
-          </a>
-          <a href="#" className="hover:text-gray-400">
-            Browse by Languages
-          </a>
-        </div>
-      )}
-    </div>
+    </nav>
   );
 };
 
