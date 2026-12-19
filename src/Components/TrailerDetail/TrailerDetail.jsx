@@ -71,7 +71,7 @@ const TrailerDetail = () => {
     async function fetchSuggestions() {
       try {
         const res = await axios.get(
-          "https://netflix-clone-backend-vas2.onrender.com/api/popular/movies"
+          "https://trailer-box-backend.onrender.com/api/popular/movies"
         );
         const list = Array.isArray(res.data) ? res.data : [];
         setUpNext(
@@ -129,7 +129,7 @@ const TrailerDetail = () => {
   const openSuggested = async (movieId) => {
     try {
       const response = await axios.get(
-        `https://netflix-clone-backend-vas2.onrender.com/api/popular/movies/${movieId}`
+        `https://trailer-box-backend.onrender.com/api/popular/movies/${movieId}`
       );
       if (response.status === 200) {
         navigate("/moviepage", { state: { array: response.data } });

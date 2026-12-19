@@ -14,7 +14,7 @@ const Home = () => {
     async function homedata() {
       try {
         const response = await axios.get(
-          "https://netflix-clone-backend-vas2.onrender.com/api/home/homemovie"
+          "https://trailer-box-backend.onrender.com/api/home/homemovie"
         );
         setHome(response.data || []);
       } catch (err) {
@@ -29,7 +29,7 @@ const Home = () => {
   const handleclick = async (movieid) => {
     try {
       const response = await axios.get(
-        `https://netflix-clone-backend-vas2.onrender.com/api/popular/movies/${movieid}`
+        `https://trailer-box-backend.onrender.com/api/popular/movies/${movieid}`
       );
 
       if (response.status === 200) {

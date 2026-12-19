@@ -17,7 +17,7 @@ const Login = () => {
     setIsLoading(true);
     try {
       const response = await axios.post(
-        "https://netflix-clone-backend-vas2.onrender.com/api/auth/login",
+        "https://trailer-box-backend.onrender.com/api/auth/login",
         { email, password }
       );
 

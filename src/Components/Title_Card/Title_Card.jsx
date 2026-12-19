@@ -21,7 +21,7 @@ const Title_Card = ({ title }) => {
     async function fetchdata() {
       try {
         const response = await axios.get(
-          "https://netflix-clone-backend-vas2.onrender.com/api/popular/movies"
+          "https://trailer-box-backend.onrender.com/api/popular/movies"
         );
         setdata(response.data || []);
       } catch (err) {
@@ -46,7 +46,7 @@ const Title_Card = ({ title }) => {
   const handleclick = async (movieid) => {
     try {
       const response = await axios.get(
-        `https://netflix-clone-backend-vas2.onrender.com/api/popular/movies/${movieid}`
+        `https://trailer-box-backend.onrender.com/api/popular/movies/${movieid}`
       );
 
       if (response.status === 200) {
